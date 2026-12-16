@@ -210,15 +210,16 @@ anticipated that some APIs will be applicable to both <a>storage types</a> going
 <p>A <dfn export>storage key</dfn> is a <a>tuple</a> consisting of an
 <dfn for="storage key">origin</dfn> (an <a for=/>origin</a>). [[!HTML]]
 
-<p>A <a>storage key</a>'s <a>equality</a>, given <a>storage keys</a> <var>A</var> and <var>B</var>,
-returns true if <var>A</var> <a for="storage key">equals</a> <var>B</var>; otherwise false.
+<p>A <a>storage key</a>'s <a>equality</a>, given <var>A</var> (a <a>storage key</a>) and
+<var>B</var> (a <a>storage key</a>), returns true if <var>A</var> <a for="storage key">equals</a>
+<var>B</var>; otherwise false.
 
 <p class=XXX>This is expected to change; see
 <a href="https://privacycg.github.io/storage-partitioning/">Client-Side Storage Partitioning</a>.
 
 <div algorithm>
-<p>To <dfn export>obtain a storage key</dfn>, given an <a for=/>environment</a>
-<var>environment</var>:
+<p>To <dfn export>obtain a storage key</dfn>, given <var>environment</var> (an
+<a for=/>environment</a>):
 
 <ol>
  <li><p>Let <var>key</var> be the result of running
@@ -234,8 +235,8 @@ returns true if <var>A</var> <a for="storage key">equals</a> <var>B</var>; other
 </div>
 
 <div algorithm>
-<p>To <dfn export>obtain a storage key for non-storage purposes</dfn>, given an
-<a for=/>environment</a> <var>environment</var>:
+<p>To <dfn export>obtain a storage key for non-storage purposes</dfn>, given
+<var>environment</var> (an <a for=/>environment</a>):
 
 <ol>
  <li><p>Let <var>origin</var> be <var>environment</var>'s
@@ -248,8 +249,8 @@ returns true if <var>A</var> <a for="storage key">equals</a> <var>B</var>; other
 </div>
 
 <div algorithm>
-<p>To determine whether a <a>storage key</a> <var>A</var>
-<dfn export for="storage key" lt=equal>equals</dfn> <a>storage key</a> <var>B</var>:
+<p>To determine whether <var>A</var> (a <a>storage key</a>)
+<dfn export for="storage key" lt=equal>equals</dfn> <var>B</var> (a <a>storage key</a>):
 
 <ol>
  <li><p>If <var>A</var>'s <a for="storage key">origin</a> is not <a>same origin</a> with
@@ -278,8 +279,8 @@ a <a for=/>storage shed</a>. A <a for=/>traversable navigable</a>'s
 
 <p>To
 <dfn export oldids="legacy-clone-a-browsing-session-storage-shed">legacy-clone a traversable storage shed</dfn>,
-given a <a for=/>traversable navigable</a> <var>A</var> and a <a for=/>traversable navigable</a>
-<var>B</var>, run these steps:
+given <var>A</var> (a <a for=/>traversable navigable</a>) and <var>B</var> (a
+<a for=/>traversable navigable</a>):
 
 <ol>
  <li>
@@ -316,9 +317,9 @@ which is a <a for=/>map</a> of <a for=/>strings</a> to <a>storage buckets</a>.
 given a <a for=map>value</a> when a <a>storage shelf</a> is
 <a lt="obtain a storage shelf">obtained</a> for the first time.
 
-<p>To <dfn>obtain a storage shelf</dfn>, given a <a for=/>storage shed</a> <var>shed</var>, an
-<a>environment settings object</a> <var>environment</var>, and a <a>storage type</a>
-<var>type</var>, run these steps:
+<p>To <dfn>obtain a storage shelf</dfn>, given <var>shed</var> (a <a for=/>storage shed</a>),
+<var>environment</var> (an <a>environment settings object</a>), and <var>type</var> (a
+<a>storage type</a>):
 
 <ol>
  <li><p>Let <var>key</var> be the result of running <a>obtain a storage key</a> with
@@ -333,12 +334,12 @@ given a <a for=map>value</a> when a <a>storage shelf</a> is
  <li><p>Return <var>shed</var>[<var>key</var>].
 </ol>
 
-<p>To <dfn>obtain a local storage shelf</dfn>, given an <a>environment settings object</a>
-<var>environment</var>, return the result of running <a>obtain a storage shelf</a> with the user
-agent's <a for="user agent">storage shed</a>, <var>environment</var>, and "<code>local</code>".
+<p>To <dfn>obtain a local storage shelf</dfn>, given <var>environment</var> (an
+<a>environment settings object</a>), return the result of running <a>obtain a storage shelf</a>
+with the user agent's <a for="user agent">storage shed</a>, <var>environment</var>, and
+"<code>local</code>".
 
-<p>To <dfn>create a storage shelf</dfn>, given a <a>storage type</a> <var>type</var>, run these
-steps:
+<p>To <dfn>create a storage shelf</dfn>, given <var>type</var> (a <a>storage type</a>):
 
 <ol>
  <li><p>Let <var>shelf</var> be a new <a>storage shelf</a>.
@@ -372,8 +373,7 @@ steps:
 
 <hr>
 
-<p>To <dfn>create a storage bucket</dfn>, given a <a>storage type</a> <var>type</var>, run these
-steps:
+<p>To <dfn>create a storage bucket</dfn>, given <var>type</var> (a <a>storage type</a>):
 
 <ol>
  <li><p>Let <var>bucket</var> be null.
@@ -418,9 +418,9 @@ standard and standards using this standard can access the contents.
 
 <hr>
 
-<p>To <dfn>obtain a storage bottle map</dfn>, given a <a>storage type</a> <var>type</var>,
-<a for=/>environment settings object</a> <var>environment</var>, and <a>storage identifier</a>
-<var>identifier</var>, run these steps:</p>
+<p>To <dfn>obtain a storage bottle map</dfn>, given <var>type</var> (a <a>storage type</a>),
+<var>environment</var> (an <a for=/>environment settings object</a>), and <var>identifier</var> (a
+<a>storage identifier</a>):</p>
 
 <ol>
  <li><p>Let <var>shed</var> be null.
@@ -460,14 +460,14 @@ standard and standards using this standard can access the contents.
  <li><p>Return <var>proxyMap</var>.
 </ol>
 
-<p>To <dfn export>obtain a local storage bottle map</dfn>, given an
-<a for=/>environment settings object</a> <var>environment</var> and <a>storage identifier</a>
-<var>identifier</var>, return the result of running <a>obtain a storage bottle map</a> with
+<p>To <dfn export>obtain a local storage bottle map</dfn>, given
+<var>environment</var> (an <a for=/>environment settings object</a>) and <var>identifier</var> (a
+<a>storage identifier</a>), return the result of running <a>obtain a storage bottle map</a> with
 "<code>local</code>", <var>environment</var>, and <var>identifier</var>.
 
-<p>To <dfn export>obtain a session storage bottle map</dfn>, given an
-<a for=/>environment settings object</a> <var>environment</var> and <a>storage identifier</a>
-<var>identifier</var>, return the result of running <a>obtain a storage bottle map</a> with
+<p>To <dfn export>obtain a session storage bottle map</dfn>, given
+<var>environment</var> (an <a for=/>environment settings object</a>) and <var>identifier</var> (a
+<a>storage identifier</a>), return the result of running <a>obtain a storage bottle map</a> with
 "<code>session</code>", <var>environment</var>, and <var>identifier</var>.
 
 
@@ -488,9 +488,9 @@ for all <a for=/>tasks</a> related to a <a>storage endpoint</a>. In particular t
 a <a>storage endpoint</a>'s <a for="storage endpoint">quota</a>.
 
 <div algorithm>
-<p>To <dfn export>queue a storage task</dfn> given a <a for=/>global object</a> <var>global</var>
-and a series of steps <var>steps</var>, <a>queue a global task</a> on the <a>storage task source</a>
-with <var>global</var> and <var>steps</var>.
+<p>To <dfn export>queue a storage task</dfn> given <var>global</var> (a <a for=/>global object</a>)
+and <var>steps</var> (a series of steps), <a>queue a global task</a> on the
+<a>storage task source</a> with <var>global</var> and <var>steps</var>.
 </div>
 
 
